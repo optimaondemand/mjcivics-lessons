@@ -1069,6 +1069,19 @@ body.reading-open .asktab .at-n{display:none}
     <p style="margin:0 0 8px">Suppose Madison had rejected Machiavelli's insight and instead designed a Constitution meant to eliminate factions and disagreement entirely. Based on this week's account of the Convention's own hard-fought compromises, do you think such a Constitution could have been written at all?</p>
     <textarea id="vq2" rows="5" placeholder="Your answer" style="width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff"></textarea>
   </div>
+  <div class="card gold final">
+    <div class="label">The Big Question</div>
+    <p style="margin:0 0 6px"><b>The delegates in Philadelphia argued all through the summer of 1787 before they agreed on the Great Compromise and wrote the Preamble. What does it take for people who disagree to stay at the table and finish hard work together?</b></p>
+    <p style="margin:0 0 10px">Write your answer in four or five sentences. Use at least two things you have learned.</p>
+    <textarea id="vEq" rows="6" placeholder="Your answer"></textarea>
+  </div>
+  <div class="card gold final">
+    <div class="label">Which Virtue?</div>
+    <p style="margin:0 0 10px">Which virtue did a person in these lessons show most clearly?</p>
+    <div class="opts pq" id="virtues"></div>
+    <p style="margin:12px 0 8px">Explain your choice in two or three sentences. Then name one place in your own life where this virtue will be asked of you.</p>
+    <textarea id="vWhy" rows="4" placeholder="Your answer"></textarea>
+  </div>
   <div class="card gold">
     <div class="label">Next Step</div>
     <p style="margin:0">Primary Source Exercise. Reread the excerpt above before answering. Includes a comparison to Montesquieu's separation of powers.</p>
@@ -2161,6 +2174,21 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
+const FIELDS = { vEq: 'veq', vWhy: 'vwhy' };
+Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+const VIRT = ['Courage', 'Courtesy', 'Honesty', 'Perseverance', 'Self-government', 'Service', 'Responsibility'];
+function drawVirt() {
+  const v = store.get('virtue');
+  $('#virtues').innerHTML = VIRT.map((n, k) => `<button class="opt ${v === k ? 'picked' : ''}" data-k="${k}">${n}</button>`).join('');
+  $$('#virtues .opt').forEach(b => b.onclick = () => { store.set('virtue', +b.dataset.k); drawVirt(); updateNb(); });
+}
+drawVirt();
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.', vi = store.get('virtue');
+  return [['The Big Question', [["The delegates in Philadelphia argued all through the summer of 1787 before they agreed on the Great Compromise and wrote the Preamble. What does it take for people who disagree to stay at the table and finish hard work together?", g('veq')]]], ['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]];
+}
 </script>
 </body>
 </html>
