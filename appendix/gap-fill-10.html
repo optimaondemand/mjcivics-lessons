@@ -2159,6 +2159,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Supplemental Assignment: Where Law Comes From", [['Question 1: ' + "Compare Blackstone's ranking of natural law above human law to Locke's theory of natural rights from the lesson “John Locke and the Right to Undo a Government”. Are these two philosophers making a similar move, or a genuinely different one?", g('vq1')], ['Question 2: ' + "Suppose a legislature passed a statute that a court found to conflict with natural law as Blackstone describes it. Using this course's account of judicial review, would you expect a court to enforce the statute anyway, or to treat it as invalid? Explain.", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
 </script>
 </body>
 </html>

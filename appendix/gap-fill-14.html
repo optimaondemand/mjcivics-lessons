@@ -2159,6 +2159,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Supplemental Assignment: September 11, 2001", [['Question 1: ' + "This course has emphasized \"respecting civil liberties while ensuring safety and security\" as a genuine tension, not a settled question. Name one specific security measure adopted after 2001 that raised civil liberties concerns, and explain the tension in one sentence.", g('vq1')], ['Question 2: ' + "Suppose the September 11 attacks had targeted only a single small building with no loss of life. Based on this address's language about America's role in the world, do you think the U.S. foreign policy response discussed earlier in this course would have been substantially different? Explain your reasoning.", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
 </script>
 </body>
 </html>
