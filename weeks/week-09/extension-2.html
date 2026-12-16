@@ -2159,6 +2159,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers: saved in the page, copied into My Notebook ---------- */
+const VQ = ["Explain how the Tenth Amendment's \"leftover powers\" rule and Article I's enumerated-powers list work together as two sides of the same limited-government design.", "Suppose the Tenth Amendment had never been ratified. Would the federal government automatically gain every power not explicitly given to the states, or would the enumerated-powers principle from Article I still limit it? Explain your reasoning."];
+['vq1', 'vq2'].forEach((id, i) => { const t = $('#' + id); const st = store.get('vq') || {}; t.value = st[i] || ''; t.oninput = e => { const all = store.get('vq') || {}; all[i] = e.target.value; store.set('vq', all); updateNb(); }; });
+function nbExtra() {
+  const out = [], g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const st = store.get('vq') || {};
+  out.push(["Extension Assignment", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, (st[i] || '').trim() || 'No answer yet.'])]);
+  return out;
+}
 </script>
 </body>
 </html>

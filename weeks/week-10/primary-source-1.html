@@ -2159,6 +2159,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers: saved in the page, copied into My Notebook ---------- */
+const VQ = ["This passage lists the President's power to nominate judges and ambassadors as a shared power requiring Senate consent, not a power he holds alone. What term from the the lesson “Montesquieu and the Case for Dividing Power Three Ways” Montesquieu reading names this deliberate overlap between branches?", "Suppose the Constitution allowed the President to make treaties and appoint federal judges without any Senate involvement at all. Based on this passage, what specific check discussed earlier in this module would be lost?"];
+['vq1', 'vq2'].forEach((id, i) => { const t = $('#' + id); const st = store.get('vq') || {}; t.value = st[i] || ''; t.oninput = e => { const all = store.get('vq') || {}; all[i] = e.target.value; store.set('vq', all); updateNb(); }; });
+function nbExtra() {
+  const out = [], g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const st = store.get('vq') || {};
+  out.push(["Critical Questions", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, (st[i] || '').trim() || 'No answer yet.'])]);
+  return out;
+}
 </script>
 </body>
 </html>

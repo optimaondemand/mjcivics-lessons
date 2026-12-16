@@ -2158,6 +2158,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers: saved in the page, copied into My Notebook ---------- */
+const VQ = ["Explain how separating the branches, the specific rule Adams states first, is meant to serve the broader goal, the rule of law, that he states last.", "Suppose one branch were allowed to exercise all three powers whenever it judged an emergency required it. Based on Adams's reasoning, would a \"government of laws\" still be possible in that emergency? Explain."];
+['vq1', 'vq2'].forEach((id, i) => { const t = $('#' + id); const st = store.get('vq') || {}; t.value = st[i] || ''; t.oninput = e => { const all = store.get('vq') || {}; all[i] = e.target.value; store.set('vq', all); updateNb(); }; });
+function nbExtra() {
+  const out = [], g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const st = store.get('vq') || {};
+  out.push(["Extension Assignment", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, (st[i] || '').trim() || 'No answer yet.'])]);
+  return out;
+}
 </script>
 </body>
 </html>

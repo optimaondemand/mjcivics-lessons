@@ -2159,6 +2159,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers: saved in the page, copied into My Notebook ---------- */
+const VQ = ["Compare the three-fourths ratification threshold here to the simple-majority threshold used for ordinary legislation in Congress. What does this difference suggest about how the framers ranked the Constitution's stability against its adaptability?", "Suppose Article V had set ratification at a simple majority of states instead of three-fourths. Using the weaknesses of the Articles of Confederation as a contrast, would this make the Constitution too easy to alter, too hard, or about right? Defend your answer."];
+['vq1', 'vq2'].forEach((id, i) => { const t = $('#' + id); const st = store.get('vq') || {}; t.value = st[i] || ''; t.oninput = e => { const all = store.get('vq') || {}; all[i] = e.target.value; store.set('vq', all); updateNb(); }; });
+function nbExtra() {
+  const out = [], g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const st = store.get('vq') || {};
+  out.push(["Extension Assignment", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, (st[i] || '').trim() || 'No answer yet.'])]);
+  return out;
+}
 </script>
 </body>
 </html>

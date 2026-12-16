@@ -2161,6 +2161,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers: saved in the page, copied into My Notebook ---------- */
+const VQ = ["The judicial power extends only to enumerated categories of \"Cases\" and \"Controversies\"; the courts cannot rule on a hypothetical law or issue an opinion no one has actually brought to court. What does this limitation suggest about the difference between the judiciary's role and a legislature's role?", "Suppose federal judges served fixed four-year terms instead of holding office \"during good Behaviour.\" Based on this passage and the lesson “The Shortest, Vaguest Branch”, how might that change the way judges decide controversial cases?"];
+['vq1', 'vq2'].forEach((id, i) => { const t = $('#' + id); const st = store.get('vq') || {}; t.value = st[i] || ''; t.oninput = e => { const all = store.get('vq') || {}; all[i] = e.target.value; store.set('vq', all); updateNb(); }; });
+function nbExtra() {
+  const out = [], g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const st = store.get('vq') || {};
+  out.push(["Critical Questions", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, (st[i] || '').trim() || 'No answer yet.'])]);
+  return out;
+}
 </script>
 </body>
 </html>

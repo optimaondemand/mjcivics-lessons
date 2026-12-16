@@ -2175,6 +2175,10 @@ $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
 
+/* ---------- Verdict answers: saved in the page, copied into My Notebook ---------- */
+const VQ = ["Hamilton calls the veto \"a salutary check upon the legislative body.\" Explain how a power the Constitution assigns the President can also be, in effect, a check on Congress rather than purely an executive tool.", "Suppose Congress could override a presidential veto with a simple majority instead of two-thirds. Using Hamilton's own reasoning in this passage, would the veto still function as a meaningful check? Why or why not?"];
+['vq1', 'vq2'].forEach((id, i) => { const t = $('#' + id); const st = store.get('vq') || {}; t.value = st[i] || ''; t.oninput = e => { const all = store.get('vq') || {}; all[i] = e.target.value; store.set('vq', all); updateNb(); }; });
+
 /* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
 const FIELDS = { vEq: 'veq', vWhy: 'vwhy' };
 Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
@@ -2186,8 +2190,13 @@ function drawVirt() {
 }
 drawVirt();
 function nbExtra() {
-  const g = k => (store.get(k) || '').trim() || 'No answer yet.', vi = store.get('virtue');
-  return [['The Big Question', [["Why did the framers give the nation one President instead of a council, and what limits did they place on that one person?", g('veq')]]], ['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]];
+  const out = [], g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const st = store.get('vq') || {};
+  out.push(["Primary Source Exercise", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, (st[i] || '').trim() || 'No answer yet.'])]);
+  const vi = store.get('virtue');
+  out.push(['The Big Question', [["Why did the framers give the nation one President instead of a council, and what limits did they place on that one person?", g('veq')]]]);
+  out.push(['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]);
+  return out;
 }
 </script>
 </body>
