@@ -2174,6 +2174,15 @@ $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
 
+/* ---------- The Verdict: typed answers saved and sent to My Notebook ---------- */
+const VQ = ["Both passages are ultimately about the same underlying political problem, viewed from opposite historical distances of two thousand years. Name that shared problem in a single sentence.", "Suppose the American Constitution had created a single national assembly, elected directly and empowered to vote immediately on war and peace with no other branch's involvement. Using the Sicilian Expedition as your case study, argue for or against this design."];
+const VFIELDS = { vq1: 'vq1', vq2: 'vq2' };
+Object.entries(VFIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+function vExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  return [["Primary Source Report", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, g('vq' + (i + 1))])]];
+}
+
 /* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
 const FIELDS = { vEq: 'veq', vWhy: 'vwhy' };
 Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
@@ -2184,10 +2193,11 @@ function drawVirt() {
   $$('#virtues .opt').forEach(b => b.onclick = () => { store.set('virtue', +b.dataset.k); drawVirt(); updateNb(); });
 }
 drawVirt();
-function nbExtra() {
+function bExtra() {
   const g = k => (store.get(k) || '').trim() || 'No answer yet.', vi = store.get('virtue');
   return [['The Big Question', [["Nicias warned the Athenian Assembly that the voyage to Sicily was too risky, and most of the people who agreed with him kept quiet. Why does a republic need people who will say what is true, even when a crowd is eager for something else?", g('veq')]]], ['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]];
 }
+function nbExtra() { return vExtra().concat(bExtra()); }
 </script>
 </body>
 </html>

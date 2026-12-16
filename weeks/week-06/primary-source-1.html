@@ -2160,6 +2160,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- The Verdict: typed answers saved and sent to My Notebook ---------- */
+const VQ = ["The Preamble calls for a \"more perfect Union,\" not a \"perfect\" one. What does the word \"more\" suggest about how the framers viewed their own work?", "Suppose the Convention had failed to reach the Great Compromise and small states had walked out rather than accept population-based representation in any chamber. Based on this Preamble's stated purposes, what specifically would have been lost?"];
+const VFIELDS = { vq1: 'vq1', vq2: 'vq2' };
+Object.entries(VFIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+function vExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  return [["Critical Questions", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, g('vq' + (i + 1))])]];
+}
+function nbExtra() { return vExtra(); }
 </script>
 </body>
 </html>

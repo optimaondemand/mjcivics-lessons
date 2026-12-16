@@ -2175,6 +2175,15 @@ $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
 
+/* ---------- The Verdict: typed answers saved and sent to My Notebook ---------- */
+const VQ = ["Paine calls it \"absurd\" for \"a continent to be perpetually governed by an island.\" Is this an argument based on natural rights, or one based on practicality and scale? Explain your reasoning.", "Suppose Paine had written Common Sense in 1783, after independence was already won, instead of January 1776. Given the account in the lesson “Common Sense, and What Independence Left Unanswered” of the Articles of Confederation's weaknesses, do you think Paine's argument that \"the law ought to be King, and there ought to be no other\" would still have applied cleanly, or would the new problem of a too-weak Congress have complicated his case? Defend your answer."];
+const VFIELDS = { vq1: 'vq1', vq2: 'vq2' };
+Object.entries(VFIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+function vExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  return [["Primary Source Report", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, g('vq' + (i + 1))])]];
+}
+
 /* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
 const FIELDS = { vEq: 'veq', vWhy: 'vwhy' };
 Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
@@ -2185,10 +2194,11 @@ function drawVirt() {
   $$('#virtues .opt').forEach(b => b.onclick = () => { store.set('virtue', +b.dataset.k); drawVirt(); updateNb(); });
 }
 drawVirt();
-function nbExtra() {
+function bExtra() {
   const g = k => (store.get(k) || '').trim() || 'No answer yet.', vi = store.get('virtue');
   return [['The Big Question', [["The Declaration says that people may alter or abolish a government that harms their rights, and Thomas Paine told his readers that independence was plain common sense. What did it take for these writers to say so in public, and what did they risk?", g('veq')]]], ['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]];
 }
+function nbExtra() { return vExtra().concat(bExtra()); }
 </script>
 </body>
 </html>

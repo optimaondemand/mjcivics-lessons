@@ -2158,6 +2158,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- The Verdict: typed answers saved and sent to My Notebook ---------- */
+const VQ = ["Classify public education as a local, state, or national government service today, and explain your reasoning using what you know about federalism.", "Suppose this clause had never been written into the Northwest Ordinance. Based on the Tenth Amendment, would responsibility for public education most likely have ended up at the federal, state, or local level? Explain."];
+const VFIELDS = { vq1: 'vq1', vq2: 'vq2' };
+Object.entries(VFIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+function vExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  return [["Extension Assignment", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, g('vq' + (i + 1))])]];
+}
+function nbExtra() { return vExtra(); }
 </script>
 </body>
 </html>

@@ -2159,6 +2159,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- The Verdict: typed answers saved and sent to My Notebook ---------- */
+const VQ = ["The Florida Constitution can grant Floridians rights beyond what the U.S. Constitution requires, but cannot take away any federal constitutional right. Explain why this one-directional relationship follows from federalism.", "Suppose the Florida Constitution's preamble had omitted \"domestic Tranquility\" entirely while the federal Preamble kept it. Would this omission free Florida from any duty to maintain public order? Why or why not?"];
+const VFIELDS = { vq1: 'vq1', vq2: 'vq2' };
+Object.entries(VFIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+function vExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  return [["Extension Assignment", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, g('vq' + (i + 1))])]];
+}
+function nbExtra() { return vExtra(); }
 </script>
 </body>
 </html>

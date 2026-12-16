@@ -2160,6 +2160,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- The Verdict: typed answers saved and sent to My Notebook ---------- */
+const VQ = ["A modern citizen with a local problem, a dangerous intersection, a zoning dispute, would petition a city council or agency, not a king. What stays the same about the underlying process even though the authority being addressed is completely different?", "Suppose King George had accepted this petition and granted the colonies' specific requests. Based on what you know about the events that followed in 1775–76, do you think this alone would have prevented the Revolution? Explain."];
+const VFIELDS = { vq1: 'vq1', vq2: 'vq2' };
+Object.entries(VFIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+function vExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  return [["Extension Assignment", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, g('vq' + (i + 1))])]];
+}
+function nbExtra() { return vExtra(); }
 </script>
 </body>
 </html>

@@ -2159,6 +2159,16 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- The Verdict: typed answers saved and sent to My Notebook ---------- */
+const VQ = ["Both documents limit power without abolishing it; Magna Carta still has a king, and the Mayflower Compact still submits to future laws. What does this suggest about the difference between limiting government and eliminating it?", "Suppose the Mayflower had landed exactly where its charter authorized. Based on the Compact's own text, would the Pilgrims likely have felt the same need to write a new agreement? Why or why not?"];
+const VFIELDS = { vq1: 'vq1', vq2: 'vq2' };
+Object.entries(VFIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+function vExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  return [["Extension Assignment", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, g('vq' + (i + 1))])]];
+}
+function nbExtra() { return vExtra(); }
 </script>
 </body>
 </html>

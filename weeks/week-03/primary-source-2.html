@@ -2174,6 +2174,15 @@ $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
 
+/* ---------- The Verdict: typed answers saved and sent to My Notebook ---------- */
+const VQ = ["Suppose Hobbes had read Locke's passage on the dissolution of government. What objection do you think he would raise against Locke's claim that people may lawfully resist a government that breaks its trust?", "In two or three sentences, explain which philosopher's view of human nature, Locke's or Hobbes's, you find more persuasive, and why, using evidence from both texts."];
+const VFIELDS = { vq1: 'vq1', vq2: 'vq2' };
+Object.entries(VFIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+function vExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  return [["Primary Source Report", VQ.map((q, i) => ['Question ' + (i + 1) + ': ' + q, g('vq' + (i + 1))])]];
+}
+
 /* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
 const FIELDS = { vEq: 'veq', vWhy: 'vwhy' };
 Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
@@ -2184,10 +2193,11 @@ function drawVirt() {
   $$('#virtues .opt').forEach(b => b.onclick = () => { store.set('virtue', +b.dataset.k); drawVirt(); updateNb(); });
 }
 drawVirt();
-function nbExtra() {
+function bExtra() {
   const g = k => (store.get(k) || '').trim() || 'No answer yet.', vi = store.get('virtue');
   return [['The Big Question', [["Hobbes says that life with no common power is a war of every man against every man, and Locke says the people may take back their trust from a government that breaks it. What does a government owe its people, and what do the people owe their government?", g('veq')]]], ['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]];
 }
+function nbExtra() { return vExtra().concat(bExtra()); }
 </script>
 </body>
 </html>
