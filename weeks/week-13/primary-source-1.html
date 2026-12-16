@@ -2161,6 +2161,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Critical Questions: Lemon v. Kurtzman", [['Question 1: ' + "The passage says close government monitoring of religious schools could create the very \"entangling church-state relationships... the Religion Clauses sought to avoid.\" Explain the apparent paradox here: how can trying to enforce separation of church and state end up entangling the two more closely?", g('vq1')], ['Question 2: ' + "Suppose Pennsylvania's law had funded only playground equipment and school lunches at religious schools, with no funding tied to teacher salaries or classroom instruction. Using the Lemon test's three prongs, would you expect this version of the law to survive review? Explain your reasoning.", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
 </script>
 </body>
 </html>

@@ -2161,6 +2161,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Critical Questions: Miranda v. Arizona", [['Question 1: ' + "The Court requires \"procedural safeguards\" before a confession from custodial interrogation can be used, rather than simply asking afterward whether the confession seems true. What does this suggest about whether the Fifth Amendment is more concerned with the reliability of a confession or with how it was obtained?", g('vq1')], ['Question 2: ' + "Suppose Miranda had been read all four warnings clearly at the start of his interrogation but still confessed. Based on this passage, would his confession then be usable against him at trial? Explain your reasoning using the text.", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
 </script>
 </body>
 </html>

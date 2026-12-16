@@ -2159,6 +2159,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Critical Questions: The Truman Doctrine", [['Question 1: ' + "Truman frames American support for \"free peoples\" as tied directly to protecting \"the welfare of this Nation.\" Explain the connection this passage draws between foreign policy abroad and domestic security at home.", g('vq1')], ['Question 2: ' + "Suppose Congress had rejected Truman's request for aid to Greece and Turkey in 1947. Based on this passage's reasoning, what specific consequence does Truman warn would follow for the United States itself, not just for Greece and Turkey?", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
 </script>
 </body>
 </html>

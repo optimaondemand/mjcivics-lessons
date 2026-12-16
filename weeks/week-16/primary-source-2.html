@@ -2172,6 +2172,15 @@ $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
 
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Primary Source Exercise: The Johns Hopkins Address", [['Question 1: ' + "Compare the tone and purpose of this speech to Roosevelt's Pearl Harbor address. Both defend American military commitment, but do they rest that commitment on the same kind of justification? Explain.", g('vq1')], ['Question 2: ' + "Suppose the Vietnam-era draft had applied a wealthy-citizen exemption similar to the Civil War's $300 commutation fee, rather than a college deferment. Based on the lesson “Three Drafts, Three Controversies”, would this have made the draft more or less controversial, and why?", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
+
 /* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
 const FIELDS = { vEq: 'veq', vWhy: 'vwhy' };
 Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
@@ -2182,7 +2191,7 @@ function drawVirt() {
   $$('#virtues .opt').forEach(b => b.onclick = () => { store.set('virtue', +b.dataset.k); drawVirt(); updateNb(); });
 }
 drawVirt();
-function nbExtra() {
+function nbExtraBig() {
   const g = k => (store.get(k) || '').trim() || 'No answer yet.', vi = store.get('virtue');
   return [['The Big Question', [["What does a citizen owe a republic through voting, jury duty, and military service, and how has the burden of service been shared in different wars?", g('veq')]]], ['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]];
 }

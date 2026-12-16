@@ -2160,6 +2160,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Critical Questions: Famine Rules Russia", [['Question 1: ' + "Jones was an independent, foreign journalist rather than someone answerable to the Soviet state. Explain why his independence from the government he was reporting on mattered to the reliability of his account.", g('vq1')], ['Question 2: ' + "Suppose Jones had only been permitted to travel on official government press tours, like the journalists who echoed the Soviet denial. Based on this passage, what specific piece of evidence would he most likely never have obtained?", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
 </script>
 </body>
 </html>

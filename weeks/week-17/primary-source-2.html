@@ -2172,6 +2172,15 @@ $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
 
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Primary Source Exercise: Toward a New World Order", [['Question 1: ' + "Compare Truman's phrase \"free peoples... resisting... outside pressures\" to Bush's phrase \"the strong respect the rights of the weak.\" Both defend smaller or threatened nations, but do they rest on the same theory of how the international system should be organized (rival blocs vs. collective institutions)? Explain.", g('vq1')], ['Question 2: ' + "Suppose the Soviet Union had still held its Cold War-era veto power and used it to block UN action against Iraq's invasion of Kuwait. Based on this passage and the lesson “After the Cold War, A New World Order”, what alternative foreign policy tool might Bush have needed to rely on instead?", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
+
 /* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
 const FIELDS = { vEq: 'veq', vWhy: 'vwhy' };
 Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
@@ -2182,7 +2191,7 @@ function drawVirt() {
   $$('#virtues .opt').forEach(b => b.onclick = () => { store.set('virtue', +b.dataset.k); drawVirt(); updateNb(); });
 }
 drawVirt();
-function nbExtra() {
+function nbExtraBig() {
   const g = k => (store.get(k) || '').trim() || 'No answer yet.', vi = store.get('virtue');
   return [['The Big Question', [["How did American leaders use alliances and the United Nations to answer threats abroad, and how did President Truman’s way differ from President Bush’s?", g('veq')]]], ['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]];
 }

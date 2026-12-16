@@ -2161,6 +2161,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Critical Questions: The Preamble and the First Amendment", [['Question 1: ' + "The amendment restrains \"Congress,\" not citizens or private businesses. What does this tell you about the difference between a constitutional right and a general moral or social expectation of tolerance?", g('vq1')], ['Question 2: ' + "Suppose the First Amendment had been written to say \"No person shall abridge\" freedom of speech, rather than \"Congress shall make no law\" abridging it. Based on this passage, what kind of dispute would this change make newly possible under the First Amendment that is not possible under the actual text?", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
 </script>
 </body>
 </html>

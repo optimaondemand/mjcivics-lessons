@@ -2160,6 +2160,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Critical Questions: Brown v. Board of Education", [['Question 1: ' + "The ruling holds that segregation deprives students of \"the equal protection of the laws guaranteed by the Fourteenth Amendment.\" Explain in your own words how physical separation by race can amount to a denial of legal equality, even when a state claims the separate facilities are the same in quality.", g('vq1')], ['Question 2: ' + "Suppose a state could prove, with verified data, that its segregated schools were truly identical in funding, facilities, and teacher quality. Based on this passage's reasoning about \"inherently unequal,\" would that evidence change the constitutional outcome? Explain why or why not.", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
 </script>
 </body>
 </html>

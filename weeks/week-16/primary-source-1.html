@@ -2160,6 +2160,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers (saved; feed My Notebook) ---------- */
+['vq1', 'vq2'].forEach(id => { const t = $('#' + id); t.value = store.get(id) || ''; t.oninput = e => { store.set(id, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  const out = [["Critical Questions: Roosevelt’s Address to Congress", [['Question 1: ' + "A declaration of war is the constitutional trigger that would soon justify a national draft compelling military service. Explain how this speech connects a single formal legislative act to the personal civic obligation of millions of individual citizens.", g('vq1')], ['Question 2: ' + "Suppose Congress had declined to declare war despite Roosevelt's request. Based on Module 3's account of Congress's war powers, could Roosevelt have ordered a full-scale war effort, including a draft, on his own authority? Explain.", g('vq2')]]]];
+  if (typeof nbExtraBig === 'function') nbExtraBig().forEach(x => out.push(x));
+  return out;
+}
 </script>
 </body>
 </html>
