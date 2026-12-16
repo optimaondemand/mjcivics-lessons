@@ -2176,9 +2176,10 @@ $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
 
-/* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
-const FIELDS = { vEq: 'veq', vWhy: 'vwhy' };
+/* ---------- Verdict answers: saved, and carried into My Notebook ---------- */
+const FIELDS = { vq1: 'vq1', vq2: 'vq2', vEq: 'veq', vWhy: 'vwhy' };
 Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+/* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
 const VIRT = ['Courage', 'Courtesy', 'Honesty', 'Perseverance', 'Self-government', 'Service', 'Responsibility'];
 function drawVirt() {
   const v = store.get('virtue');
@@ -2187,8 +2188,12 @@ function drawVirt() {
 }
 drawVirt();
 function nbExtra() {
-  const g = k => (store.get(k) || '').trim() || 'No answer yet.', vi = store.get('virtue');
-  return [['The Big Question', [["How did Rome’s government share power among one, a few, and many, and why did Polybius think that kept it steady?", g('veq')]]], ['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]];
+  const out = [], g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  out.push(["Primary Source Exercise: Polybius on Rome’s Mixed Constitution", [['Question 1: ' + "Polybius is applying a Greek theoretical framework (the three good forms and their three corrupt twins) to a Roman reality that does not fit any one category cleanly. What does this tell you about the difference between a government's formal design and how a political theorist classifies it?", g('vq1')], ['Question 2: ' + "If Rome had abolished the office of consul and given all executive power to the Senate alone, would Polybius still call the resulting system \"mixed\"? What would be lost?", g('vq2')]]]);
+  out.push(['The Big Question', [["How did Rome’s government share power among one, a few, and many, and why did Polybius think that kept it steady?", g('veq')]]]);
+  const vi = store.get('virtue');
+  out.push(['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]);
+  return out;
 }
 </script>
 </body>

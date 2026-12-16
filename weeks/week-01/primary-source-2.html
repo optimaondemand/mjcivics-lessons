@@ -2175,9 +2175,10 @@ $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
 
-/* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
-const FIELDS = { vEq: 'veq', vWhy: 'vwhy' };
+/* ---------- Verdict answers: saved, and carried into My Notebook ---------- */
+const FIELDS = { vq1: 'vq1', vq2: 'vq2', vEq: 'veq', vWhy: 'vwhy' };
 Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+/* ---------- Week-ending cards: Big Question + Which Virtue ---------- */
 const VIRT = ['Courage', 'Courtesy', 'Honesty', 'Perseverance', 'Self-government', 'Service', 'Responsibility'];
 function drawVirt() {
   const v = store.get('virtue');
@@ -2186,8 +2187,12 @@ function drawVirt() {
 }
 drawVirt();
 function nbExtra() {
-  const g = k => (store.get(k) || '').trim() || 'No answer yet.', vi = store.get('virtue');
-  return [['The Big Question', [["How did Athens slowly give ordinary citizens a share of power, and what kept any one person or family from holding too much of it?", g('veq')]]], ['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]];
+  const out = [], g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  out.push(["Primary Source Report: Plutarch on Solon’s Four Classes", [['Question 1: ' + "Plutarch says Solon deliberately wrote vague laws so that popular courts, not the letter of the law, would settle disputes. Why might a reformer trying to expand ordinary people's power actually want the law to be unclear? What does this suggest about where Solon believed legitimate authority ultimately rested?", g('vq1')], ['Question 2: ' + "If Cleisthenes had never broken up the old tribes, could Solon's system of courts and juries alone have produced a stable democracy? Defend your answer using both sources.", g('vq2')]]]);
+  out.push(['The Big Question', [["How did Athens slowly give ordinary citizens a share of power, and what kept any one person or family from holding too much of it?", g('veq')]]]);
+  const vi = store.get('virtue');
+  out.push(['Which Virtue?', [[vi == null ? 'No virtue picked' : VIRT[vi], g('vwhy')]]]);
+  return out;
 }
 </script>
 </body>

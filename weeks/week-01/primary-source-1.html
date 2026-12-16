@@ -1069,6 +1069,7 @@ body.reading-open .asktab .at-n{display:none}
     <p style="margin:0 0 8px">Suppose Cleisthenes had kept the old four tribes but simply given commoners the right to address the Assembly, without creating any new tribes at all. Would recent immigrants outside the four traditional tribes have gained citizenship this way? Why or why not?</p>
     <textarea id="vq2" rows="5" placeholder="Your answer" style="width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff"></textarea>
   </div>
+
   <div class="card gold">
     <div class="label">Next Step</div>
     <p style="margin:0">Critical Questions. Reread the excerpt above, including the translation note, before answering the two questions in Canvas.</p>
@@ -2161,6 +2162,15 @@ drawQuiz();
 $$('[data-mini]').forEach(miniLesson);
 go(store.get('step') || 0, false);
 bootReader();
+
+/* ---------- Verdict answers: saved, and carried into My Notebook ---------- */
+const FIELDS = { vq1: 'vq1', vq2: 'vq2' };
+Object.entries(FIELDS).forEach(([id, key]) => { const t = $('#' + id); t.value = store.get(key) || ''; t.oninput = e => { store.set(key, e.target.value); updateNb(); }; });
+function nbExtra() {
+  const out = [], g = k => (store.get(k) || '').trim() || 'No answer yet.';
+  out.push(["Critical Questions: Aristotle on the New Tribes", [['Question 1: ' + "This passage is really an argument about what makes someone a full member of the political community. Based on the passage and the lesson “Athens: Aristocracy, Tyranny, Democracy”, was Cleisthenes's central achievement here extending the vote to people who lacked it, or extending citizenship itself to people who had never held it? Explain the difference and defend your answer.", g('vq1')], ['Question 2: ' + "Suppose Cleisthenes had kept the old four tribes but simply given commoners the right to address the Assembly, without creating any new tribes at all. Would recent immigrants outside the four traditional tribes have gained citizenship this way? Why or why not?", g('vq2')]]]);
+  return out;
+}
 </script>
 </body>
 </html>
